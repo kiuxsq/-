@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для Акбермет ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Georgia', serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a0826, #3a1c40, #5c2547);
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* 3D Canvas Background */
+        #webgl-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* Content Container */
+        .content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.8em;
+            margin-bottom: 20px;
+            color: #ffb6c1;
+            text-shadow: 0 0 10px rgba(255, 182, 193, 0.5);
+        }
+
+        h2 {
+            font-size: 2em;
+            margin-bottom: 25px;
+            color: #ffe4e1;
+        }
+
+        p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #fce4ec;
+        }
+
+        /* Interactive Music Button */
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10;
+            background: rgba(255, 182, 193, 0.8);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1em;
+            color: #2a0825;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .audio-control:hover {
+            transform: scale(1.05);
+            background: #ffb6c1;
+        }
+
+        /* Scrollable List for Reasons */
+        .reasons-box {
+            max-height: 300px;
+            overflow-y: auto;
+            text-align: left;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+
+        .reasons-box li {
+            margin-bottom: 12px;
+            list-style-type: '💖 ';
+        }
+
+        /* Cards Grid for Notes */
+        .notes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .note-card {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 4px solid #ffb6c1;
+            text-align: left;
+        }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <canvas id="webgl-bg"></canvas>
+
+    <button class="audio-control" onclick="toggleAudio()">🎵 Включить музыку</button>
+
+    <audio id="bg-music" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="content">
+        <section>
+            <h1>Особенный уголок для Акбермет ✨</h1>
+            <p>Этот волшебный сайт создан для того, чтобы напомнить тебе, насколько ты удивительный и прекрасный человек.</p>
+        </section>
+
+        <section>
+            <h2>5 записок: Почему ты такая красивая и милая</h2>
+            <div class="notes-grid">
+                <div class="note-card">
+                    <p><b>1. Твоя улыбка:</b> Она способна озарить даже самый пасмурный и тяжелый день.</p>
+                </div>
+                <div class="note-card">
+                    <p><b>2. Твой взгляд:</b> В твоих глазах столько тепла, доброты и искренности.</p>
+                </div>
+                <div class="note-card">
+                    <p><b>3. Твой голос:</b> Слушать тебя — настоящее удовольствие, он успокаивает и вдохновляет.</p>
+                </div>
+                <div class="note-card">
+                    <p><b>4. Твоя забота:</b> Ты обладаешь невероятным чутким сердцем и невероятной милотой.</p>
+                </div>
+                <div class="note-card">
+                    <p><b>5. Твоя грация:</b> В каждом твоем движении и слове есть утонченная красота.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Причины, почему я общаюсь с тобой</h2>
+            <p style="margin-bottom: 15px;">(Лишь малая часть из тысячи возможных...)</p>
+            <div class="reasons-box">
+                <ul>
+                    <li>С тобой можно быть абсолютно искренним.</li>
+                    <li>Каждый разговор с тобой поднимает настроение.</li>
+                    <li>Ты умеешь внимательно слушать и поддерживать.</li>
+                    <li>У тебя потрясающее чувство юмора.</li>
+                    <li>Ты вдохновляешь становиться лучше каждый день.</li>
+                    <li>Рядом с тобой время пролетает незаметно.</li>
+                    <li>Твоя мудрость и взгляд на мир восхищают.</li>
+                    <li>Ты приносишь свет и гармонию в мою жизнь.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section>
+            <h2>Атмосфера тепла</h2>
+            <p>Пусть этот виртуальный мир с парящими 3D-сердцами напоминает тебе о том, что ты окружена заботой и вниманием, где бы ты ни находилась.</p>
+        </section>
+
+        <section>
+            <h2>Пожелание для Акбермет 🌸</h2>
+            <p>Я от всего сердца желаю тебе бесконечной, долгой и счастливой жизни!</p>
+            <p style="margin-top: 15px;">Пусть каждый день приносит радость, исполнение желаний, невероятные впечатления и улыбки. Оставайся всегда такой же прекрасной!</p>
+        </section>
+    </div>
+
+    <script>
+        // 3D Scene Setup using Three.js
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('webgl-bg'), alpha: true });
+        
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(window.devicePixelRatio);
+
+        // Create Floating 3D Hearts/Particles
+        const heartShape = new THREE.Shape();
+        heartShape.moveTo(25, 25);
+        heartShape.bezierCurveTo(25, 25, 20, 0, 0, 0);
+        heartShape.bezierCurveTo(-30, 0, -30, 35, -30, 35);
+        heartShape.bezierCurveTo(-30, 55, -10, 77, 25, 95);
+        heartShape.bezierCurveTo(60, 77, 80, 55, 80, 35);
+        heartShape.bezierCurveTo(80, 35, 80, 0, 50, 0);
+        heartShape.bezierCurveTo(35, 0, 25, 25, 25, 25);
+
+        const extrudeSettings = { depth: 8, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: 2, bevelThickness: 2 };
+        const geometry = new THREE.ExtrudeGeometry(heartShape, extrudeSettings);
+        geometry.scale(0.05, 0.05, 0.05);
+        geometry.rotateZ(Math.PI);
+
+        const hearts = [];
+        const material = new THREE.MeshPhongMaterial({ color: 0xffb6c1, shininess: 100 });
+
+        for (let i = 0; i < 25; i++) {
+            const heart = new THREE.Mesh(geometry, material);
+            heart.position.set(
+                (Math.random() - 0.5) * 30,
+                (Math.random() - 0.5) * 30,
+                (Math.random() - 0.5) * 30
+            );
+            heart.rotation.x = Math.random() * Math.PI;
+            heart.rotation.y = Math.random() * Math.PI;
+            scene.add(heart);
+            hearts.push(heart);
+        }
+
+        // Lighting
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+
+        const pointLight = new THREE.PointLight(0xff69b4, 1, 100);
+        pointLight.position.set(10, 10, 10);
+        scene.add(pointLight);
+
+        camera.position.z = 15;
+
+        // Animation Loop
+        function animate() {
+            requestAnimationFrame(animate);
+            hearts.forEach(heart => {
+                heart.rotation.x += 0.005;
+                heart.rotation.y += 0.01;
+                heart.position.y += Math.sin(Date.now() * 0.001 + heart.position.x) * 0.01;
+            });
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        // Responsive Window Handling
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Audio Toggle Functionality
+        function toggleAudio() {
+            const audio = document.getElementById('bg-music');
+            const btn = document.querySelector('.audio-control');
+            if (audio.paused) {
+                audio.play();
+                btn.innerHTML = '⏸ Пауза';
+            } else {
+                audio.pause();
+                btn.innerHTML = '🎵 Включить музыку';
+            }
+        }
+    </script>
+</body>
+</html>
